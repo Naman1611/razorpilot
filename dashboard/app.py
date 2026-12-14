@@ -1,4 +1,5 @@
 
+import os
 import json
 import requests
 import streamlit as st
@@ -102,7 +103,11 @@ hr {
 </style>
 """, unsafe_allow_html=True)
 
-API_URL = "http://127.0.0.1:8000"
+
+API_URL = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
 
 # --------------------------------------------------
 # SIDEBAR NAVIGATION
